@@ -14,6 +14,7 @@
 **Reference**
 - [Requirements](Requirements)
 - [API Reference](API-Reference)
+- [Frontend Routes](Frontend-Routes)
 - [KPIs & Reporting](KPIs-and-Reporting)
 - [Tech Debt Scheduler](Tech-Debt-Scheduler)
 
