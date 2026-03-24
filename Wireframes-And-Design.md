@@ -54,75 +54,125 @@ The design system for Cortex, codenamed **Neural Precision**, reflects its ident
 ### 1. Landing Page (`/`)
 *The entry point for new users, focusing on the "Autonomous Codebase Intelligence" value proposition.*
 
-![Landing Page](../nanobanana-output/wireframe_for_cortex_landing_pag.png)
+![Landing Page](images/wireframe_for_cortex_landing_pag.png)
 
 - **Key Elements**: Hero section with "Autonomous Codebase Intelligence" title, CTA to "Connect GitHub," feature grid highlighting monitoring, detection, and fixes.
 
-### 2. Onboarding (`/onboarding`)
+### 2. Auth Sign-in (`/auth/signin`)
+*The entry point for user authentication via VCS providers.*
+
+![Auth Sign-in](images/wireframe_for_cortex_auth_signin.png)
+
+- **Key Elements**: Centered sign-in card with buttons for GitHub, GitLab, and Bitbucket. Secure connection branding.
+
+### 3. Onboarding (`/onboarding`)
 *The setup flow for new organizations to connect their repositories and configure autonomy.*
 
-![Onboarding](../nanobanana-output/wireframe_for_onboarding_onboard.png)
+![Onboarding](images/wireframe_for_onboarding_onboard.png)
 
 - **Key Elements**: Multi-step indicator, GitHub App installation status, repository selection list, and autonomy level configuration (Observation vs. Full Fix Mode).
 
-### 3. Global Dashboard (`/dashboard`)
+### 4. Global Dashboard (`/dashboard`)
 *The high-level overview for the entire organization.*
 
-![Global Dashboard](../nanobanana-output/wireframe_for_global_dashboard_d.png)
+![Global Dashboard](images/wireframe_for_global_dashboard_d.png)
 
 - **Key Elements**: Global Health Score (0-100), Active Issue Summary cards, Recent PR Activity feed, and sidebar navigation.
 
-### 4. Repository List (`/repos`)
+### 5. Repository List (`/repos`)
 *A comprehensive view of all connected repositories and their health.*
 
-![Repository List](../nanobanana-output/wireframe_for_repository_list_re.png)
+![Repository List](images/wireframe_for_repository_list_re.png)
 
 - **Key Elements**: Repository cards with individual health scores, issue counts (Severity: High/Medium/Low), and Architecture Drift indicators.
 
-### 5. Repository Dashboard (`/repos/[owner]/[repo]`)
+### 6. Repository Dashboard (`/repos/[owner]/[repo]`)
 *The deep-dive view for a single repository.*
 
-![Repository Dashboard](../nanobanana-output/wireframe_for_repository_dashboa.png)
+![Repository Dashboard](images/wireframe_for_repository_dashboa.png)
 
 - **Key Elements**: Repository KPIs (MTTD, MTTF), Health Trend charts (30-day view), active issue summaries, and repo-specific navigation.
 
-### 6. Issue Detail (`/repos/[owner]/[repo]/issues/[id]`)
+### 7. Issues List (`/repos/[owner]/[repo]/issues`)
+*Filterable list of all Cortex-detected issues for the repository.*
+
+![Issues List](images/wireframe_for_cortex_issues_list.png)
+
+- **Key Elements**: Issue cards with severity indicators, status badges, and quick actions for triaging.
+
+### 8. Issue Detail (`/repos/[owner]/[repo]/issues/[id]`)
 *A detailed analysis of a specific detected issue.*
 
-![Issue Detail](../nanobanana-output/wireframe_for_issue_detail_repos.png)
+![Issue Detail](images/wireframe_for_issue_detail_repos.png)
 
 - **Key Elements**: Root Cause Analysis (RCA), interactive Causal Chain visualization, Confidence Score tables, and action buttons for generating fix PRs.
 
-### 7. PR Detail (`/repos/[owner]/[repo]/pull-requests/[id]`)
-*A detailed view of a Cortex-generated fix pull request.*
+### 9. PR History (`/repos/[owner]/[repo]/pull-requests`)
+*History and status of all Cortex-generated pull requests.*
 
-![PR Detail](../nanobanana-output/wireframe_for_pr_detail_reposown.png)
+![PR History](images/wireframe_for_cortex_pr_history_.png)
+
+- **Key Elements**: List of PRs with status indicators (Merged, Closed, Conflict), confidence scores, and test results.
+
+### 10. PR Detail (`/repos/[owner]/[repo]/pull-requests/[id]`)
+*A detailed view of a specific fix pull request.*
+
+![PR Detail](images/wireframe_for_pr_detail_reposown.png)
 
 - **Key Elements**: Meta-Judge selection rationale, Reviewer Simulator output (Predicted Approval Likelihood), test results summary, and link to GitHub PR.
 
-### 9. Organization Settings (`/settings`)
-*Management of members, integrations, billing, and audit logs.*
+### 11. Health KPI Drill-down (`/repos/[owner]/[repo]/health`)
+*Detailed performance metrics for the autonomous loop.*
 
-![Organization Settings](../nanobanana-output/wireframe_for_organization_setti.png)
+![Health KPI Drill-down](images/wireframe_for_cortex_health_kpi_.png)
 
-- **Key Elements**: Tabbed navigation (Members, Integrations, Billing, Audit Log), RBAC role management, integration cards (Slack, Jira, Sentry), and usage-based billing metrics.
+- **Key Elements**: Time-series charts for MTTD (Mean Time to Detect), MTTF (Mean Time to Fix), and Defect Escape Rate. Comparison views of agent performance across different repositories.
 
-### 10. Architecture & Tech Debt Drill-down
+### 12. Architecture & Tech Debt Drill-down (`/repos/[owner]/[repo]/architecture`, `/repos/[owner]/[repo]/tech-debt`)
 *Advanced data visualization for structural drift and debt ROI.*
 
-![Architecture & Tech Debt Drill-down](../nanobanana-output/wireframe_for_architecture_and_t.png)
+![Architecture & Tech Debt Drill-down](images/wireframe_for_architecture_and_t.png)
 
 - **Key Elements**: Structural violation history charts, intent drift markers on codebase nodes, tech debt amortization schedules, and ROI-based repayment recommendations.
 
-### 11. `.cortex.yml` Editor (`/repos/[owner]/[repo]/config`)
+### 13. Repository Settings (`/repos/[owner]/[repo]/settings`)
+*Repository-specific configuration (Autonomy levels, branch targets, CI/CD integration).*
+
+![Repository Settings](images/wireframe_for_cortex_repository__1.png)
+
+- **Key Elements**: Autonomy mode toggle, branch configuration, and integration settings.
+
+### 14. Organization Settings (`/settings`)
+*Management of members, integrations, billing, and audit logs.*
+
+![Organization Settings](images/wireframe_for_organization_setti.png)
+
+- **Key Elements**: Tabbed navigation (Members, Integrations, Billing, Audit Log), RBAC role management, integration cards (Slack, Jira, Sentry), and usage-based billing metrics.
+
+### 15. .cortex.yml Editor (`/repos/[owner]/[repo]/config`)
 *Configuration-as-code management via the dashboard.*
 
-![.cortex.yml Editor](../nanobanana-output/wireframe_for_cortexyml_editor_r.png)
+![.cortex.yml Editor](images/wireframe_for_cortexyml_editor_r.png)
 
 - **Key Elements**: Monaco-style YAML editor with schema validation, configuration documentation sidebar, and "Save & Re-analyze" trigger.
 
-### 12. Health KPI Drill-down
-*Detailed performance metrics for the autonomous loop.*
+---
 
-- **Key Elements**: Time-series charts for MTTD (Mean Time to Detect), MTTF (Mean Time to Fix), and Defect Escape Rate. Comparison views of agent performance across different repositories.
+## 🚦 Error & Loading States
+
+*All screens implement consistent error and loading patterns to ensure a professional user experience.*
+
+### Loading States
+*Skeleton screens and high-tech pulsing animations are used during data fetching.*
+
+![Dashboard Loading](images/wireframe_for_cortex_global_dash.png)
+![Repository List Loading](images/wireframe_for_cortex_repository_.png)
+![Issue Detail Loading](images/wireframe_for_cortex_issue_detai.png)
+
+### Error States
+*Clear, actionable error messages with high-contrast semantic coloring.*
+
+![Auth Error](images/wireframe_for_cortex_auth_error_.png)
+![404 Page](images/wireframe_for_cortex_404_not_fou.png)
+![Dashboard Error](images/wireframe_for_cortex_global_dash_1.png)
 
