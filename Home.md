@@ -4,7 +4,7 @@ Welcome to the Cortex Wiki. Cortex is an autonomous code maintenance platform th
 
 ## Project Documentation
 
-- **[Requirements Document](cortex_requirements.md)**: Detailed product, functional, and non-functional requirements for the platform.
+- **[Requirements Document](Requirements)**: Detailed product, functional, and non-functional requirements for the platform.
 - **[Home](Home.md)**: This landing page.
 
 ## Key Features
