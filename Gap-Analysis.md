@@ -20,6 +20,10 @@ This document identifies discrepancies, missing components, and architectural ga
 | GAP-010 | Missing SSO/Identity Provider group mapping endpoints for RBAC | IR-05 | **Resolved** |
 | GAP-011 | Missing API/UI for human-escalation logic when fixes fail tournament | AR-06 | **Resolved** |
 | GAP-012 | Support for GitLab/Bitbucket in API models (currently GitHub-centric) | Tech-Stack | **Resolved** |
+| GAP-013 | Tech-Stack specified "Custom NestJS Services" for orchestration but provided no design — no framework selected | Tech-Stack.md §4 | **Resolved** |
+| GAP-014 | AR-01 (configurable LLM per agent) and AR-02 (intelligent context assembly) had no implementation strategy | Requirements.md §8 | **Resolved** |
+| GAP-015 | Architecture.md and Agent-Design.md were empty placeholders — two-service boundary undefined | Wiki | **Resolved** |
+| GAP-016 | No Python microservice defined despite Python-only frameworks (CrewAI, AutoGen) being required | Tech-Stack.md, Architecture.md | **Resolved** |
 
 ---
 
@@ -45,6 +49,20 @@ This document identifies discrepancies, missing components, and architectural ga
 
 ---
 
+### 6. AI Orchestration Framework Decisions (GAP-013 through GAP-016)
+
+- **GAP-013 — Orchestration framework:** "Custom NestJS Services" was a placeholder. **Resolution:** LangGraph (Python) is adopted as the pipeline orchestrator, providing state machine graphs, Redis-backed checkpointing, human-in-the-loop interrupts, and parallel fan-out/fan-in for the Analysis Pipeline, Fix Tournament, and all three Learning Loop cycles.
+
+- **GAP-014 — LLM interface + context assembly:** No implementation strategy existed for AR-01 (configurable LLM per agent type) or AR-02 (intelligent context assembly). **Resolution:** LangChain is adopted as the foundational AI toolkit — unified LLM interface for Anthropic/OpenAI/Google (AR-01), `ContextualCompressionRetriever` with Qdrant + Neo4j backends for context assembly (AR-02), and `CortexAuditCallback` for complete agent decision logging (AR-03).
+
+- **GAP-015 — Architecture and Agent Design documents:** Both were empty. **Resolution:** `Architecture.md` now defines the full two-service architecture, all three core workflow graphs, data layer responsibilities, security boundaries, and deployment topology. `Agent-Design.md` defines the full agent taxonomy, CrewAI crew definitions, LangGraph graphs, AutoGen conversation patterns, tool library, sandbox isolation, and model configuration.
+
+- **GAP-016 — Python microservice boundary:** CrewAI and AutoGen are Python-only frameworks with no official TypeScript equivalents. **Resolution:** A dedicated `cortex-agent-runner` Python microservice is introduced. All AI orchestration runs here. `cortex-service` (NestJS) communicates with it exclusively via BullMQ job queues, preserving the TypeScript stack for all non-AI concerns.
+
+---
+
 ## 🛠️ Next Steps
-1. Finalize the `Architecture.md` and `Agent-Design.md` documents to align with these resolved contracts.
-2. Prepare for the prototype implementation phase based on the validated API and UI designs.
+1. Begin Phase 1 (Foundation & Infrastructure) per `Roadmap.md`.
+2. Scaffold `cortex-agent-runner` Python project with LangGraph, LangChain, CrewAI, and AutoGen dependencies.
+3. Scaffold `cortex-service` NestJS project with Prisma schema and BullMQ producers.
+4. Wire Docker Compose environment for local development across all services.

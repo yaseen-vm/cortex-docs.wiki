@@ -34,13 +34,21 @@ This document outlines the specific libraries, frameworks, and plugins used acro
 
 
 ## 4. AI & Agent Runtime
-* **CLI Orchestration:** **Execa** (Secure, promise-based process execution)
-* **AI Agents:**
-    * **Claude Code CLI** (Anthropic)
-    * **Gemini CLI** (Google)
-    * **OpenAI Codex CLI** (OpenAI)
-* **Code Intelligence:** **Tree-sitter** (AST parsing for high-precision code context)
-* **Agent Logic:** Custom NestJS Services (Multi-agent tournament orchestration)
+
+> All orchestration runs in **`cortex-agent-runner`** — a dedicated Python microservice. `cortex-service` (NestJS) enqueues BullMQ jobs; `cortex-agent-runner` consumes them and writes results back to PostgreSQL.
+
+### 4a. Orchestration Layer (`cortex-agent-runner` — Python)
+* **Pipeline Orchestration:** **LangGraph** — State machine graphs for the Analysis Pipeline, Fix Tournament, and all three Learning Loop cycles. Provides parallel fan-out/fan-in, Redis-backed checkpointing (crash recovery), human-in-the-loop `interrupt()`, and conditional branching. Replaces the originally planned custom NestJS orchestration.
+* **Foundational AI Toolkit:** **LangChain** — Unified LLM interface (Anthropic, OpenAI, Google), built-in Qdrant and Neo4j vector store integrations, PromptTemplates, structured output parsers, and `CortexAuditCallback` for complete agent decision logging (AR-03).
+* **Role-Based Agent Teams:** **CrewAI** — Declarative agent identity (role, goal, backstory, tools) for the **Analysis Agent Crew** (Historian, Archaeologist, Architect, Sentinel, Profiler + Issue Synthesizer as manager) and the **Fix Agent Crew** (ConservativeFixer, RefactorFixer, DefensiveFixer, PerformanceFixer, SecurityFixer).
+* **Conversational Refinement:** **AutoGen** (Microsoft) — Multi-agent `GroupChat` for the Fix Refinement Loop (post-PR-rejection, FR-407) and the optional Issue Synthesizer Debate (false positive reduction, FR-202).
+* **LLM Providers (via LangChain interface):** `claude-sonnet-4-6` (analysis agents, default), `claude-opus-4-6` (fix generation + meta-judge, default). Switchable per agent type to OpenAI GPT-4o or Google Gemini via LangChain with no agent logic changes (AR-01).
+
+### 4b. Code Intelligence & Execution (`cortex-service` — NestJS)
+* **CLI Orchestration:** **Execa** — Secure, promise-based invocation of Git CLI, test runners, and language-specific linters. No shell interpolation.
+* **AI Agent CLIs:** **Claude Code CLI**, **Gemini CLI**, **OpenAI Codex CLI** — Invoked inside sandboxed containers for fix generation; agent selection is configurable per run (IR-02).
+* **Code Intelligence:** **Tree-sitter** — AST parsing for Python, TypeScript, JavaScript, Go, Java, Ruby (MVP); Rust, C#, Kotlin (V1).
+* **Embedding Model:** Code-optimized embedding model (e.g., `voyage-code-2` or `text-embedding-3-large`) for Semantic Index population in Qdrant.
 
 
 ## 5. Testing & Quality
